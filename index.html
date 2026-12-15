@@ -334,6 +334,33 @@
   .music.playing svg{animation:spin 4s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
 
+  /* language switch */
+  .lang{
+    position:fixed;z-index:60;top:calc(12px + env(safe-area-inset-top));right:12px;
+    display:grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:999px;
+    background:rgba(255,250,240,.88);border:1px solid rgba(184,137,58,.55);
+    box-shadow:0 0 0 3px rgba(255,255,255,.45), 0 6px 18px rgba(120,80,30,.18);
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  }
+  .lang button{
+    position:relative;z-index:1;min-width:50px;padding:8px 0 7px;border:0;border-radius:999px;
+    background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;
+    font-family:"Prata",Georgia,serif;font-size:12.5px;letter-spacing:.12em;text-indent:.12em;
+    color:var(--gold-dark);transition:color .35s ease;
+  }
+  .lang button[aria-pressed=true]{color:#fff8e8}
+  .lang button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+  .lang .knob{
+    position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:999px;
+    background:linear-gradient(180deg,#a23446,#7d1d2a);
+    box-shadow:0 2px 8px rgba(125,29,42,.35), inset 0 1px 0 rgba(255,255,255,.25);
+    transition:transform .4s cubic-bezier(.5,.1,.2,1);
+  }
+  .lang[data-lang=ru] .knob{transform:translateX(100%)}
+  /* «ПРИГЛАШЕНИЕ» длиннее «ШАҚЫРУ» */
+  html[lang=ru] h1.title{font-size:clamp(28px,8.4vw,46px);letter-spacing:.06em}
+  html[lang=ru] .env-letter b{font-size:19px;letter-spacing:.07em}
+
   @media (prefers-reduced-motion:reduce){
     .reveal{opacity:1;transform:none;transition:none}
     .cover .seal{animation:none}
@@ -342,6 +369,12 @@
 </style>
 </head>
 <body class="locked">
+
+<div class="lang" id="langSw" role="group" aria-label="Тіл / Язык" data-lang="kk">
+  <span class="knob" aria-hidden="true"></span>
+  <button type="button" data-set-lang="kk" aria-pressed="true">ҚАЗ</button>
+  <button type="button" data-set-lang="ru" aria-pressed="false">РУС</button>
+</div>
 
 <!-- ================= SVG library ================= -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -580,17 +613,17 @@
   <svg class="flower cv-br" aria-hidden="true"><use href="#cluster"/></svg>
   <div class="cover-top">
     <div class="cv-kicker">Шұға Асқарқызы</div>
-    <div class="cv-title">60 жас мерейтой</div>
+    <div class="cv-title" data-i18n="coverTitle">60 жас мерейтой</div>
   </div>
-  <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Шақыруды ашу">
+  <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Шақыруды ашу" data-i18n-aria="openInvite">
     <div class="env-back"></div>
-    <div class="env-letter"><b>ШАҚЫРУ</b><svg viewBox="0 0 200 40"><use href="#orn"/></svg></div>
+    <div class="env-letter"><b data-i18n="invite">ШАҚЫРУ</b><svg viewBox="0 0 200 40"><use href="#orn"/></svg></div>
     <div class="env-front"></div>
     <div class="env-flap"></div>
     <div class="env-seal">60</div>
   </div>
-  <p class="cv-hint">Сізге шақыру келді</p>
-  <button class="btn" id="openBtn" type="button">Шақыруды ашу</button>
+  <p class="cv-hint" data-i18n="coverHint">Сізге шақыру келді</p>
+  <button class="btn" id="openBtn" type="button" data-i18n="openInvite">Шақыруды ашу</button>
 </div>
 
 <!-- ================= Page ================= -->
@@ -602,10 +635,10 @@
     <svg class="flower br"><use href="#cluster"/></svg>
     <div class="content">
       <svg class="ornament" viewBox="0 0 200 60" style="width:180px"><use href="#crown"/></svg>
-      <h1 class="title">ШАҚЫРУ</h1>
+      <h1 class="title" data-i18n="invite">ШАҚЫРУ</h1>
       <svg class="ornament small" viewBox="0 0 200 40"><use href="#orn"/></svg>
 
-      <p class="greeting">Құрметті туған-туыс,<br>достар және әріптестер!</p>
+      <p class="greeting" data-i18n="greeting">Құрметті туған-туыс,<br>достар және әріптестер!</p>
 
       <div class="sixty-wrap" aria-label="60">
         <div class="sixty">60</div>
@@ -615,13 +648,13 @@
         <svg class="bouquet" viewBox="0 0 220 200" aria-hidden="true"><use href="#cluster"/></svg>
       </div>
 
-      <p class="lead">Сіздерді 60 жас мерейтойыма арналған<br>дастарқанымның қадірлі қонағы<br>болуға шақырамын!</p>
+      <p class="lead" data-i18n="lead">Сіздерді 60 жас мерейтойыма арналған<br>дастарқанымның қадірлі қонағы<br>болуға шақырамын!</p>
 
-      <div class="date-badge"><span id="dateText">2027 жылғы 16 қаңтар</span></div>
+      <div class="date-badge"><span id="dateText" data-i18n="dateLong">2027 жылғы 16 қаңтар</span></div>
 
       <div class="sign">
         <svg class="ornament small" viewBox="0 0 200 40"><use href="#orn"/></svg>
-        <div class="with">Ізгі ниетпен,</div>
+        <div class="with" data-i18n="with">Ізгі ниетпен,</div>
         <div class="name">Шұға Асқарқызы</div>
       </div>
     </div>
@@ -632,7 +665,7 @@
     <svg class="flower bl"><use href="#cluster"/></svg>
     <div class="content">
       <div class="photo-frame"><img id="photoImg" alt="Шұға Асқарқызы"></div>
-      <div class="photo-caption">Мерейтой иесі — Шұға Асқарқызы</div>
+      <div class="photo-caption" data-i18n="photoCaption">Мерейтой иесі — Шұға Асқарқызы</div>
     </div>
   </section>
 
@@ -640,13 +673,13 @@
   <section class="card reveal" id="countdownCard">
     <svg class="flower tr"><use href="#cluster"/></svg>
     <div class="content">
-      <h2 class="sec-title">Тойға дейін</h2>
-      <p class="sec-sub">қалған уақыт</p>
+      <h2 class="sec-title" data-i18n="cdTitle">Тойға дейін</h2>
+      <p class="sec-sub" data-i18n="cdSub">қалған уақыт</p>
       <div class="countdown" id="countdown">
-        <div class="cd-item"><div class="cd-num" id="cdD">0</div><div class="cd-lbl">күн</div></div>
-        <div class="cd-item"><div class="cd-num" id="cdH">0</div><div class="cd-lbl">сағат</div></div>
-        <div class="cd-item"><div class="cd-num" id="cdM">0</div><div class="cd-lbl">минут</div></div>
-        <div class="cd-item"><div class="cd-num" id="cdS">0</div><div class="cd-lbl">секунд</div></div>
+        <div class="cd-item"><div class="cd-num" id="cdD">0</div><div class="cd-lbl" data-i18n="lcdD">күн</div></div>
+        <div class="cd-item"><div class="cd-num" id="cdH">0</div><div class="cd-lbl" data-i18n="lcdH">сағат</div></div>
+        <div class="cd-item"><div class="cd-num" id="cdM">0</div><div class="cd-lbl" data-i18n="lcdM">минут</div></div>
+        <div class="cd-item"><div class="cd-num" id="cdS">0</div><div class="cd-lbl" data-i18n="lcdS">секунд</div></div>
       </div>
     </div>
   </section>
@@ -655,28 +688,28 @@
   <section class="card reveal">
     <svg class="flower bl"><use href="#cluster"/></svg>
     <div class="content">
-      <h2 class="sec-title">Той салтанаты</h2>
+      <h2 class="sec-title" data-i18n="detTitle">Той салтанаты</h2>
       <svg class="ornament small" viewBox="0 0 200 40"><use href="#orn"/></svg>
       <div class="details" style="margin-top:16px">
         <div class="detail">
           <div class="ic"><svg><use href="#i-cal"/></svg></div>
-          <div><div class="k">Күні</div><div class="v" id="dDate">16 қаңтар 2027</div><div class="v2" id="dWeekday">сенбі</div></div>
+          <div><div class="k" data-i18n="kDate">Күні</div><div class="v" id="dDate" data-i18n="dateShort">16 қаңтар 2027</div><div class="v2" id="dWeekday" data-i18n="weekday">сенбі</div></div>
         </div>
         <div class="detail">
           <div class="ic"><svg><use href="#i-clock"/></svg></div>
-          <div><div class="k">Уақыты</div><div class="v" id="dTime"></div><div class="v2">Қонақтарды жинау</div></div>
+          <div><div class="k" data-i18n="kTime">Уақыты</div><div class="v" id="dTime"></div><div class="v2" data-i18n="gather">Қонақтарды жинау</div></div>
         </div>
         <div class="detail">
           <div class="ic"><svg><use href="#i-pin"/></svg></div>
-          <div><div class="k">Мейрамхана</div><div class="v" id="dPlace"></div><div class="v2" id="dAddress"></div></div>
+          <div><div class="k" data-i18n="kPlace">Мейрамхана</div><div class="v" id="dPlace"></div><div class="v2" id="dAddress"></div></div>
         </div>
       </div>
       <div class="btn-row">
         <a class="btn ghost" id="mapBtn" href="#" target="_blank" rel="noopener">
-          <svg width="18" height="18"><use href="#i-pin"/></svg> Картадан ашу
+          <svg width="18" height="18"><use href="#i-pin"/></svg> <span data-i18n="mapBtn">Картадан ашу</span>
         </a>
         <a class="btn ghost" id="calBtn" href="#" target="_blank" rel="noopener">
-          <svg width="18" height="18"><use href="#i-cal"/></svg> Күнтізбеге қосу
+          <svg width="18" height="18"><use href="#i-cal"/></svg> <span data-i18n="calBtn">Күнтізбеге қосу</span>
         </a>
       </div>
     </div>
@@ -686,48 +719,48 @@
   <section class="card reveal" id="rsvp">
     <svg class="flower tr"><use href="#cluster"/></svg>
     <div class="content">
-      <h2 class="sec-title">Келетініңізді растаңыз</h2>
+      <h2 class="sec-title" data-i18n="rsvpTitle">Келетініңізді растаңыз</h2>
       <p class="sec-sub" id="deadlineText">Жауабыңызды алдын ала беруіңізді сұраймыз</p>
 
       <form id="rsvpForm" novalidate>
         <div class="field">
-          <label for="name">Аты-жөніңіз</label>
-          <input type="text" id="name" name="name" autocomplete="name" placeholder="Мысалы: Асқар Нұрланұлы" required>
-          <div class="err" id="errName">Аты-жөніңізді жазыңыз</div>
+          <label for="name" data-i18n="lName">Аты-жөніңіз</label>
+          <input type="text" id="name" name="name" autocomplete="name" placeholder="Мысалы: Асқар Нұрланұлы" data-i18n-ph="phName" required>
+          <div class="err" id="errName" data-i18n="errName">Аты-жөніңізді жазыңыз</div>
         </div>
 
         <div class="field">
-          <div class="label">Тойға келесіз бе?</div>
+          <div class="label" data-i18n="lAttend">Тойға келесіз бе?</div>
           <div class="choices" role="radiogroup">
-            <label class="choice"><input type="radio" name="attend" value="Келемін"><span>Иә, қуана келемін</span></label>
-            <label class="choice"><input type="radio" name="attend" value="Жұбайыммен келемін"><span>Жұбайыммен бірге келемін</span></label>
-            <label class="choice"><input type="radio" name="attend" value="Келе алмаймын"><span>Өкінішке орай, келе алмаймын</span></label>
+            <label class="choice"><input type="radio" name="attend" value="Келемін"><span data-i18n="a1">Иә, қуана келемін</span></label>
+            <label class="choice"><input type="radio" name="attend" value="Жұбайыммен келемін"><span data-i18n="a2">Жұбайыммен бірге келемін</span></label>
+            <label class="choice"><input type="radio" name="attend" value="Келе алмаймын"><span data-i18n="a3">Өкінішке орай, келе алмаймын</span></label>
           </div>
-          <div class="err" id="errAttend">Бір нұсқаны таңдаңыз</div>
+          <div class="err" id="errAttend" data-i18n="errAttend">Бір нұсқаны таңдаңыз</div>
         </div>
 
         <div class="field collapsible off" id="guestsField">
-          <div class="label">Барлығы неше адам келесіздер?</div>
+          <div class="label" data-i18n="lGuests">Барлығы неше адам келесіздер?</div>
           <div class="counter">
-            <button type="button" id="minus" aria-label="Азайту">−</button>
+            <button type="button" id="minus" aria-label="Азайту" data-i18n-aria="minus">−</button>
             <output id="guestsOut">1</output>
-            <button type="button" id="plus" aria-label="Көбейту">+</button>
+            <button type="button" id="plus" aria-label="Көбейту" data-i18n-aria="plus">+</button>
           </div>
         </div>
 
         <div class="field">
-          <label for="phone">Телефон нөміріңіз <span style="font-weight:400;color:#9a8166">(міндетті емес)</span></label>
+          <label for="phone" data-i18n="lPhone">Телефон нөміріңіз <span style="font-weight:400;color:#9a8166">(міндетті емес)</span></label>
           <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="+7 7__ ___ __ __">
         </div>
 
         <div class="field">
-          <label for="wish">Тілегіңіз <span style="font-weight:400;color:#9a8166">(міндетті емес)</span></label>
-          <textarea id="wish" name="wish" placeholder="Мерейтой иесіне жылы лебізіңізді қалдырыңыз..."></textarea>
+          <label for="wish" data-i18n="lWish">Тілегіңіз <span style="font-weight:400;color:#9a8166">(міндетті емес)</span></label>
+          <textarea id="wish" name="wish" placeholder="Мерейтой иесіне жылы лебізіңізді қалдырыңыз..." data-i18n-ph="phWish"></textarea>
         </div>
 
         <div class="submit-wrap">
-          <button class="btn" type="submit" id="submitBtn">Жауапты жіберу</button>
-          <div class="err" id="errSend" style="text-align:center">Жіберу кезінде қате шықты. Қайталап көріңіз.</div>
+          <button class="btn" type="submit" id="submitBtn" data-i18n="submit">Жауапты жіберу</button>
+          <div class="err" id="errSend" style="text-align:center" data-i18n="errSend">Жіберу кезінде қате шықты. Қайталап көріңіз.</div>
         </div>
       </form>
 
@@ -735,14 +768,14 @@
         <svg class="ornament small" viewBox="0 0 200 40"><use href="#orn"/></svg>
         <div class="big" id="thanksTitle">Рахмет!</div>
         <p id="thanksText">Жауабыңыз қабылданды.</p>
-        <div class="btn-row"><button class="btn ghost" type="button" id="againBtn">Жауапты өзгерту</button></div>
+        <div class="btn-row"><button class="btn ghost" type="button" id="againBtn" data-i18n="again">Жауапты өзгерту</button></div>
       </div>
     </div>
   </section>
 
   <footer>
     <svg class="ornament small" viewBox="0 0 200 40"><use href="#orn"/></svg>
-    <p style="margin-top:8px">Сіздерді асыға күтеміз!</p>
+    <p style="margin-top:8px" data-i18n="footer">Сіздерді асыға күтеміз!</p>
   </footer>
 </main>
 
@@ -760,13 +793,13 @@ const CONFIG = {
   date: "2027-01-16T14:00:00+05:00",
   timeText: "14:00",
 
-  // Ресторан (оставьте пустым, пока неизвестен)
+  // Ресторан. Текст можно задать на двух языках: { kk: "...", ru: "..." }
   place: "«Shatush»",
-  address: "Астана, Қорғалжын тас жолы, 13",
+  address: { kk: "Астана, Қорғалжын тас жолы, 13", ru: "Астана, шоссе Коргалжын, 13" },
   mapUrl: "https://go.2gis.com/6rBry",   // 2GIS
 
   // До какого числа ждём ответ (пусто — не показывать)
-  rsvpDeadline: "2027 жылғы 5 қаңтарға дейін",
+  rsvpDeadline: { kk: "2027 жылғы 5 қаңтарға дейін", ru: "до 5 января 2027 года" },
 
   // URL Google Apps Script (см. README.md). Сюда приходят ответы гостей.
   scriptUrl: "https://script.google.com/macros/s/AKfycbzw5WGrgnqVsmRclYQf8rnqfwVyPL8Rnu6fMz1W2ieyYQ52DhZm8ci2q__s4QPrj52j/exec",
@@ -775,41 +808,164 @@ const CONFIG = {
   // (только цифры, с кодом страны, напр. "77011234567")
   whatsapp: "",
 
-  // Фоновая музыка (необязательно): путь к mp3, напр. "music.mp3"
-  music: "",
+  // Фоновая музыка: положите файл music.mp3 рядом с index.html.
+  // Пока файла нет, кнопка музыки сама прячется.
+  music: "music.mp3",
 
   // Фото юбиляра (необязательно): положите файл рядом, напр. "photo.jpg"
   photo: ""
 };
 /* =================================================================== */
 
+/* Тексты на двух языках. Ключи совпадают с data-i18n в разметке. */
+const TEXT = {
+  kk: {
+    title: "Шақыру — Шұға Асқарқызы 60 жас",
+    coverTitle: "60 жас мерейтой",
+    openInvite: "Шақыруды ашу",
+    invite: "ШАҚЫРУ",
+    coverHint: "Сізге шақыру келді",
+    greeting: "Құрметті туған-туыс,<br>достар және әріптестер!",
+    lead: "Сіздерді 60 жас мерейтойыма арналған<br>дастарқанымның қадірлі қонағы<br>болуға шақырамын!",
+    dateLong: "2027 жылғы 16 қаңтар",
+    with: "Ізгі ниетпен,",
+    photoCaption: "Мерейтой иесі — Шұға Асқарқызы",
+    cdTitle: "Тойға дейін", cdSub: "қалған уақыт",
+    lcdD: "күн", lcdH: "сағат", lcdM: "минут", lcdS: "секунд",
+    done: "Той құтты болсын!",
+    detTitle: "Той салтанаты",
+    kDate: "Күні", dateShort: "16 қаңтар 2027", weekday: "сенбі",
+    kTime: "Уақыты", gather: "Қонақтарды жинау",
+    kPlace: "Мейрамхана",
+    mapBtn: "Картадан ашу", calBtn: "Күнтізбеге қосу",
+    calTitle: "Шұға Асқарқызы — 60 жас мерейтой",
+    calDetails: "Мерейтой дастарқанына шақырамыз!",
+    rsvpTitle: "Келетініңізді растаңыз",
+    deadlineAny: "Жауабыңызды алдын ала беруіңізді сұраймыз",
+    deadline: d => "Жауабыңызды " + d + " беруіңізді сұраймыз",
+    lName: "Аты-жөніңіз", phName: "Мысалы: Асқар Нұрланұлы", errName: "Аты-жөніңізді жазыңыз",
+    lAttend: "Тойға келесіз бе?",
+    a1: "Иә, қуана келемін", a2: "Жұбайыммен бірге келемін", a3: "Өкінішке орай, келе алмаймын",
+    errAttend: "Бір нұсқаны таңдаңыз",
+    lGuests: "Барлығы неше адам келесіздер?", minus: "Азайту", plus: "Көбейту",
+    lPhone: 'Телефон нөміріңіз <span style="font-weight:400;color:#9a8166">(міндетті емес)</span>',
+    lWish: 'Тілегіңіз <span style="font-weight:400;color:#9a8166">(міндетті емес)</span>',
+    phWish: "Мерейтой иесіне жылы лебізіңізді қалдырыңыз...",
+    submit: "Жауапты жіберу", sending: "Жіберілуде...",
+    errSend: "Жіберу кезінде қате шықты. Қайталап көріңіз.",
+    thanks: name => "Рахмет, " + name + "!",
+    thanksNo: "Келе алмайтыныңызға өкінеміз. Жылы лебізіңізге рахмет!",
+    thanksYes: n => "Жауабыңыз қабылданды. Сізді " + n + " адаммен тойда асыға күтеміз!",
+    again: "Жауапты өзгерту",
+    footer: "Сіздерді асыға күтеміз!"
+  },
+  ru: {
+    title: "Приглашение — Шұға Асқарқызы, 60 лет",
+    coverTitle: "Юбилей 60 лет",
+    openInvite: "Открыть приглашение",
+    invite: "ПРИГЛАШЕНИЕ",
+    coverHint: "Вам пришло приглашение",
+    greeting: "Дорогие родные,<br>друзья и коллеги!",
+    lead: "Приглашаю вас стать<br>дорогими гостями<br>за праздничным дастарханом<br>в честь моего 60-летнего юбилея!",
+    dateLong: "16 января 2027 года",
+    with: "С теплом и уважением,",
+    photoCaption: "Виновница торжества — Шұға Асқарқызы",
+    cdTitle: "До торжества", cdSub: "осталось",
+    lcdD: "дней", lcdH: "часов", lcdM: "минут", lcdS: "секунд",
+    done: "С праздником!",
+    detTitle: "Детали торжества",
+    kDate: "Дата", dateShort: "16 января 2027", weekday: "суббота",
+    kTime: "Время", gather: "Сбор гостей",
+    kPlace: "Ресторан",
+    mapBtn: "Открыть карту", calBtn: "В календарь",
+    calTitle: "Шұға Асқарқызы — юбилей 60 лет",
+    calDetails: "Приглашаем на юбилейный дастархан!",
+    rsvpTitle: "Подтвердите присутствие",
+    deadlineAny: "Просим ответить заранее",
+    deadline: d => "Просим ответить " + d,
+    lName: "Ваше имя и фамилия", phName: "Например: Аскар Нурланов", errName: "Пожалуйста, укажите имя",
+    lAttend: "Вы придёте на торжество?",
+    a1: "Да, с радостью приду", a2: "Приду с супругом / супругой", a3: "К сожалению, не смогу прийти",
+    errAttend: "Выберите один вариант",
+    lGuests: "Сколько всего человек придёт?", minus: "Меньше", plus: "Больше",
+    lPhone: 'Номер телефона <span style="font-weight:400;color:#9a8166">(необязательно)</span>',
+    lWish: 'Пожелание <span style="font-weight:400;color:#9a8166">(необязательно)</span>',
+    phWish: "Оставьте тёплые слова виновнице торжества...",
+    submit: "Отправить ответ", sending: "Отправляем...",
+    errSend: "Не удалось отправить. Попробуйте ещё раз.",
+    thanks: name => "Спасибо, " + name + "!",
+    thanksNo: "Жаль, что вы не сможете прийти. Спасибо за тёплые слова!",
+    thanksYes: n => n > 1 ? "Ваш ответ принят. Ждём вас на празднике! Гостей: " + n + "."
+                          : "Ваш ответ принят. С нетерпением ждём вас на празднике!",
+    again: "Изменить ответ",
+    footer: "С нетерпением ждём вас!"
+  }
+};
+
 (function(){
   const $ = s => document.querySelector(s);
   const eventDate = new Date(CONFIG.date);
+  const pad = n => String(n).padStart(2,"0");
 
-  // ---- Fill details ----
+  // ---- Language ----
+  const LANGS = ["kk","ru"];
+  const fromUrl = new URLSearchParams(location.search).get("lang");
+  let lang = LANGS.includes(fromUrl) ? fromUrl
+           : LANGS.includes(localStorage.getItem("shuga60_lang")) ? localStorage.getItem("shuga60_lang") : "kk";
+  const t = k => TEXT[lang][k];
+  const pick = v => (v && typeof v === "object") ? (v[lang] || v.kk) : v;   // строка или {kk, ru}
+  let lastThanks = null;
+
   $("#dTime").textContent = CONFIG.timeText;
-  $("#dPlace").textContent = CONFIG.place;
-  $("#dAddress").textContent = CONFIG.address;
-  if (CONFIG.rsvpDeadline) $("#deadlineText").textContent = "Жауабыңызды " + CONFIG.rsvpDeadline + " беруіңізді сұраймыз";
-
   const mapBtn = $("#mapBtn");
   if (CONFIG.mapUrl) mapBtn.href = CONFIG.mapUrl; else mapBtn.style.display = "none";
 
-  // Google Calendar link
-  const pad = n => String(n).padStart(2,"0");
-  const gcal = d => d.getUTCFullYear()+pad(d.getUTCMonth()+1)+pad(d.getUTCDate())+"T"+pad(d.getUTCHours())+pad(d.getUTCMinutes())+"00Z";
-  const end = new Date(eventDate.getTime() + 5*3600*1000);
-  $("#calBtn").href = "https://calendar.google.com/calendar/render?action=TEMPLATE"
-    + "&text=" + encodeURIComponent("Шұға Асқарқызы — 60 жас мерейтой")
-    + "&dates=" + gcal(eventDate) + "/" + gcal(end)
-    + "&location=" + encodeURIComponent([CONFIG.place, CONFIG.address].filter(Boolean).join(", "))
-    + "&details=" + encodeURIComponent("Мерейтой дастарқанына шақырамыз!");
+  function applyLang(next, animate){
+    lang = next;
+    try { localStorage.setItem("shuga60_lang", lang); } catch (e) {}
+    document.documentElement.lang = lang;
+    document.title = t("title");
+    document.querySelectorAll("[data-i18n]").forEach(el => { el.innerHTML = t(el.dataset.i18n); });
+    document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+    document.querySelectorAll("[data-i18n-aria]").forEach(el => el.setAttribute("aria-label", t(el.dataset.i18nAria)));
+
+    $("#dPlace").textContent = pick(CONFIG.place);
+    $("#dAddress").textContent = pick(CONFIG.address);
+    $("#deadlineText").textContent = CONFIG.rsvpDeadline ? t("deadline")(pick(CONFIG.rsvpDeadline)) : t("deadlineAny");
+
+    // Google Calendar link
+    const gcal = d => d.getUTCFullYear()+pad(d.getUTCMonth()+1)+pad(d.getUTCDate())+"T"+pad(d.getUTCHours())+pad(d.getUTCMinutes())+"00Z";
+    const end = new Date(eventDate.getTime() + 5*3600*1000);
+    $("#calBtn").href = "https://calendar.google.com/calendar/render?action=TEMPLATE"
+      + "&text=" + encodeURIComponent(t("calTitle"))
+      + "&dates=" + gcal(eventDate) + "/" + gcal(end)
+      + "&location=" + encodeURIComponent([pick(CONFIG.place), pick(CONFIG.address)].filter(Boolean).join(", "))
+      + "&details=" + encodeURIComponent(t("calDetails"));
+
+    if (eventDate <= new Date()) $("#countdown").innerHTML = '<div style="grid-column:1/-1" class="cd-num">' + t("done") + '</div>';
+    if (lastThanks) renderThanks(lastThanks);
+
+    const sw = $("#langSw");
+    sw.dataset.lang = lang;
+    sw.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.setLang === lang)));
+
+    if (animate && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+      document.querySelectorAll(".page,.cover-top,.cv-hint,#openBtn,.env-letter").forEach(el =>
+        el.animate && el.animate([{opacity:.2},{opacity:1}], {duration:450, easing:"ease-out"}));
+  }
+  $("#langSw").addEventListener("click", e => {
+    const b = e.target.closest("button[data-set-lang]");
+    if (b && b.dataset.setLang !== lang) applyLang(b.dataset.setLang, true);
+  });
 
   // ---- Cover / open ----
   const cover = $("#cover");
   const music = $("#music"), musicBtn = $("#musicBtn");
-  if (CONFIG.music) { music.src = CONFIG.music; musicBtn.classList.add("show"); }
+  if (CONFIG.music) {
+    music.src = CONFIG.music; musicBtn.classList.add("show");
+    // файла нет или он не открылся — прячем кнопку
+    music.addEventListener("error", () => musicBtn.classList.remove("show","playing"));
+  }
 
   // corners on every card
   const cornerSvg = c => '<svg class="corner ' + c + '" viewBox="0 0 80 80" aria-hidden="true"><use href="#corner"/></svg>';
@@ -872,7 +1028,7 @@ const CONFIG = {
   function tick(){
     let diff = eventDate - new Date();
     if (diff <= 0) {
-      $("#countdown").innerHTML = '<div style="grid-column:1/-1" class="cd-num">Той құтты болсын!</div>';
+      $("#countdown").innerHTML = '<div style="grid-column:1/-1" class="cd-num">' + t("done") + '</div>';
       return;
     }
     const d = Math.floor(diff/864e5); diff -= d*864e5;
@@ -908,6 +1064,7 @@ const CONFIG = {
 
   // Restore previous answer on this device
   const saved = JSON.parse(localStorage.getItem("shuga60_rsvp") || "null");
+  applyLang(lang, false);
   if (saved) showThanks(saved);
 
   form.addEventListener("submit", async e => {
@@ -928,7 +1085,7 @@ const CONFIG = {
     };
 
     const btn = $("#submitBtn");
-    btn.disabled = true; btn.textContent = "Жіберілуде...";
+    btn.disabled = true; btn.textContent = t("sending");
     $("#errSend").classList.remove("show");
 
     try {
@@ -956,24 +1113,23 @@ const CONFIG = {
     } catch (err) {
       $("#errSend").classList.add("show");
     } finally {
-      btn.disabled = false; btn.textContent = "Жауапты жіберу";
+      btn.disabled = false; btn.textContent = t("submit");
     }
   });
 
+  function renderThanks(d){
+    $("#thanksTitle").textContent = t("thanks")(d.name);
+    $("#thanksText").textContent = d.attend === "Келе алмаймын" ? t("thanksNo") : t("thanksYes")(d.guests);
+  }
   function showThanks(d){
     form.style.display = "none";
-    const t = $("#thanks");
-    if (d.attend === "Келе алмаймын") {
-      $("#thanksTitle").textContent = "Рахмет, " + d.name + "!";
-      $("#thanksText").textContent = "Келе алмайтыныңызға өкінеміз. Жылы лебізіңізге рахмет!";
-    } else {
-      $("#thanksTitle").textContent = "Рахмет, " + d.name + "!";
-      $("#thanksText").textContent = "Жауабыңыз қабылданды. Сізді " + d.guests + " адаммен тойда асыға күтеміз!";
-    }
-    t.classList.add("show");
+    lastThanks = d;
+    renderThanks(d);
+    $("#thanks").classList.add("show");
   }
 
   $("#againBtn").addEventListener("click", () => {
+    lastThanks = null;
     $("#thanks").classList.remove("show");
     form.style.display = "";
     const s = JSON.parse(localStorage.getItem("shuga60_rsvp") || "null");
