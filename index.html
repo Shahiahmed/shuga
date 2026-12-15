@@ -59,6 +59,8 @@
   .cv-title{font-family:"Prata",Georgia,serif;font-weight:400;font-size:13px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-dark);margin-top:4px}
   .cover-top,.cv-hint,#openBtn{position:relative;z-index:2}
   .cv-hint{margin-top:30px;color:var(--gold-dark);font-size:14.5px}
+  /* имя гостя на обложке (персональная ссылка ?i=...) */
+  .cv-to{display:block;max-width:320px;margin:0 auto 2px;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:700;font-size:27px;line-height:1.15;color:var(--wine)}
   #openBtn{margin-top:14px}
 
   .envelope{position:relative;z-index:2;width:min(310px,80vw);aspect-ratio:3/2;margin-top:34px;perspective:1000px;cursor:pointer;outline:none}
@@ -181,7 +183,7 @@
   .lead{
     font-family:"Lora",Georgia,serif;font-weight:500;
     font-size:clamp(17px,4.7vw,21px);line-height:1.5;
-    margin:22px 0 22px;color:var(--ink);
+    margin:36px 0 22px;color:var(--ink);
   }
   .date-badge{
     display:inline-flex;align-items:center;gap:10px;
@@ -648,7 +650,7 @@
         <svg class="bouquet" viewBox="0 0 220 200" aria-hidden="true"><use href="#cluster"/></svg>
       </div>
 
-      <p class="lead" data-i18n="lead">Сіздерді 60 жас мерейтойыма арналған<br>дастарқанымның қадірлі қонағы<br>болуға шақырамын!</p>
+      <p class="lead" data-i18n="lead">Сіздерді 60 жас<br>мерейтойыма арналған<br>дастарқанымның қадірлі қонағы<br>болуға шақырамын!</p>
 
       <div class="date-badge"><span id="dateText" data-i18n="dateLong">2027 жылғы 16 қаңтар</span></div>
 
@@ -826,7 +828,7 @@ const TEXT = {
     invite: "ШАҚЫРУ",
     coverHint: "Сізге шақыру келді",
     greeting: "Құрметті туған-туыс,<br>достар және әріптестер!",
-    lead: "Сіздерді 60 жас мерейтойыма арналған<br>дастарқанымның қадірлі қонағы<br>болуға шақырамын!",
+    lead: "Сіздерді 60 жас<br>мерейтойыма арналған<br>дастарқанымның қадірлі қонағы<br>болуға шақырамын!",
     dateLong: "2027 жылғы 16 қаңтар",
     with: "Ізгі ниетпен,",
     photoCaption: "Мерейтой иесі — Шұға Асқарқызы",
@@ -857,7 +859,13 @@ const TEXT = {
     thanksNo: "Келе алмайтыныңызға өкінеміз. Жылы лебізіңізге рахмет!",
     thanksYes: n => "Жауабыңыз қабылданды. Сізді " + n + " адаммен тойда асыға күтеміз!",
     again: "Жауапты өзгерту",
-    footer: "Сіздерді асыға күтеміз!"
+    footer: "Сіздерді асыға күтеміз!",
+    // персональная ссылка
+    dear: g => g.tone === "w" ? "Қымбатты" : "Құрметті",
+    leadOne: "Сізді 60 жас<br>мерейтойыма арналған<br>дастарқанымның қадірлі қонағы<br>болуға шақырамын!",
+    leadPair: g => "Сізді жұбайыңызбен бірге<br>60 жас мерейтойыма арналған<br>дастарқанымның қадірлі қонағы<br>болуға шақырамын!",
+    hintTo: "сізге шақыру келді",
+    footerOne: "Сізді асыға күтеміз!"
   },
   ru: {
     title: "Приглашение — Шұға Асқарқызы, 60 лет",
@@ -898,7 +906,13 @@ const TEXT = {
     thanksYes: n => n > 1 ? "Ваш ответ принят. Ждём вас на празднике! Гостей: " + n + "."
                           : "Ваш ответ принят. С нетерпением ждём вас на празднике!",
     again: "Изменить ответ",
-    footer: "С нетерпением ждём вас!"
+    footer: "С нетерпением ждём вас!",
+    // персональная ссылка
+    dear: g => g.tone === "w" ? (g.g === "f" ? "Дорогая" : "Дорогой") : (g.g === "f" ? "Уважаемая" : "Уважаемый"),
+    leadOne: "Приглашаю Вас<br>на праздничный дастархан<br>в честь моего 60-летнего юбилея!",
+    leadPair: g => "Приглашаю Вас " + (g.g === "f" ? "с супругом" : "с супругой") + "<br>на праздничный дастархан<br>в честь моего 60-летнего юбилея!",
+    hintTo: "Вам пришло приглашение",
+    footerOne: "С нетерпением ждём Вас!"
   }
 };
 
@@ -907,11 +921,32 @@ const TEXT = {
   const eventDate = new Date(CONFIG.date);
   const pad = n => String(n).padStart(2,"0");
 
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+  const params = new URLSearchParams(location.search);
+
+  // ---- Персональная ссылка: ?i=<base64url от "ПТЯС" + имя> ----
+  // П — пол (m/f), Т — обращение (o — Құрметті/Уважаемая, w — Қымбатты/Дорогая),
+  // Я — язык по умолчанию (k/r), С — с супругом/супругой (0/1). Ссылки делает файл «ссылки гостей».
+  const guest = (() => {
+    const raw = params.get("i");
+    if (!raw) return null;
+    try {
+      const bin = atob(raw.replace(/-/g, "+").replace(/_/g, "/"));
+      const s = new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0)));
+      const m = /^([mf])([ow])([kr])([01])\s*([^<>]{1,80}?)\s*$/.exec(s);
+      return m ? { g: m[1], tone: m[2], lang: m[3] === "r" ? "ru" : "kk", pair: m[4] === "1", name: m[5], key: "_" + m[5] } : null;
+    } catch (e) { return null; }
+  })();
+  const KEY = guest ? guest.key : "";   // у каждого гостя свой сохранённый язык и ответ
+
   // ---- Language ----
   const LANGS = ["kk","ru"];
-  const fromUrl = new URLSearchParams(location.search).get("lang");
+  const fromUrl = params.get("lang");
+  const store = { get: k => { try { return localStorage.getItem(k + KEY); } catch (e) { return null; } },
+                  set: (k, v) => { try { localStorage.setItem(k + KEY, v); } catch (e) {} } };
   let lang = LANGS.includes(fromUrl) ? fromUrl
-           : LANGS.includes(localStorage.getItem("shuga60_lang")) ? localStorage.getItem("shuga60_lang") : "kk";
+           : LANGS.includes(store.get("shuga60_lang")) ? store.get("shuga60_lang")
+           : guest ? guest.lang : "kk";
   const t = k => TEXT[lang][k];
   const pick = v => (v && typeof v === "object") ? (v[lang] || v.kk) : v;   // строка или {kk, ru}
   let lastThanks = null;
@@ -922,12 +957,20 @@ const TEXT = {
 
   function applyLang(next, animate){
     lang = next;
-    try { localStorage.setItem("shuga60_lang", lang); } catch (e) {}
     document.documentElement.lang = lang;
     document.title = t("title");
     document.querySelectorAll("[data-i18n]").forEach(el => { el.innerHTML = t(el.dataset.i18n); });
     document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
     document.querySelectorAll("[data-i18n-aria]").forEach(el => el.setAttribute("aria-label", t(el.dataset.i18nAria)));
+
+    // Приглашение, адресованное конкретному гостю
+    if (guest) {
+      const n = esc(guest.name), dear = t("dear")(guest);
+      $(".greeting").innerHTML = dear + ((dear + n).length > 20 ? "<br>" : " ") + n + "!";
+      $(".lead").innerHTML = guest.pair ? t("leadPair")(guest) : t("leadOne");
+      $(".cv-hint").innerHTML = '<span class="cv-to">' + n + ',</span>' + t("hintTo");
+      if (!guest.pair) $('[data-i18n="footer"]').innerHTML = t("footerOne");
+    }
 
     $("#dPlace").textContent = pick(CONFIG.place);
     $("#dAddress").textContent = pick(CONFIG.address);
@@ -955,7 +998,7 @@ const TEXT = {
   }
   $("#langSw").addEventListener("click", e => {
     const b = e.target.closest("button[data-set-lang]");
-    if (b && b.dataset.setLang !== lang) applyLang(b.dataset.setLang, true);
+    if (b && b.dataset.setLang !== lang) { store.set("shuga60_lang", b.dataset.setLang); applyLang(b.dataset.setLang, true); }
   });
 
   // ---- Cover / open ----
@@ -1063,8 +1106,10 @@ const TEXT = {
   $("#name").addEventListener("input", () => $("#errName").classList.remove("show"));
 
   // Restore previous answer on this device
-  const saved = JSON.parse(localStorage.getItem("shuga60_rsvp") || "null");
+  let saved = null;
+  try { saved = JSON.parse(store.get("shuga60_rsvp") || "null"); } catch (e) {}
   applyLang(lang, false);
+  if (guest) $("#name").value = guest.name;   // имя уже вписано, гостю остаётся выбрать ответ
   if (saved) showThanks(saved);
 
   form.addEventListener("submit", async e => {
@@ -1107,7 +1152,7 @@ const TEXT = {
       } else {
         console.warn("CONFIG.scriptUrl и CONFIG.whatsapp не заданы — ответ никуда не отправлен.");
       }
-      localStorage.setItem("shuga60_rsvp", JSON.stringify(data));
+      store.set("shuga60_rsvp", JSON.stringify(data));
       showThanks(data);
       if (data.attend !== "Келе алмаймын") burstPetals(22);
     } catch (err) {
@@ -1132,7 +1177,8 @@ const TEXT = {
     lastThanks = null;
     $("#thanks").classList.remove("show");
     form.style.display = "";
-    const s = JSON.parse(localStorage.getItem("shuga60_rsvp") || "null");
+    let s = null;
+    try { s = JSON.parse(store.get("shuga60_rsvp") || "null"); } catch (e) {}
     if (s) {
       $("#name").value = s.name; $("#phone").value = s.phone || ""; $("#wish").value = s.wish || "";
       const r = form.querySelector('input[name=attend][value="'+s.attend+'"]');
