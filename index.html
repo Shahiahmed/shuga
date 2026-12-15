@@ -248,7 +248,7 @@
   .btn:active{transform:translateY(1px)}
   .btn[disabled]{opacity:.6;cursor:default;transform:none}
   .btn.ghost{
-    background:transparent;color:var(--wine);border:1.5px solid var(--gold);
+    background:linear-gradient(180deg,#fffdf7,#fbf1de);color:var(--wine);border:1.5px solid var(--gold);
     box-shadow:none;padding:12px 22px;font-size:15px;
   }
   .btn-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
@@ -757,13 +757,13 @@
    =================================================================== */
 const CONFIG = {
   // Дата и время тоя (время Алматы/Астаны, UTC+5)
-  date: "2027-01-16T18:00:00+05:00",
-  timeText: "18:00",
+  date: "2027-01-16T14:00:00+05:00",
+  timeText: "14:00",
 
   // Ресторан (оставьте пустым, пока неизвестен)
-  place: "Мейрамхана атауы",
-  address: "Мекенжайы кейін хабарланады",
-  mapUrl: "",           // ссылка на 2GIS / Google Maps, напр. https://2gis.kz/almaty/firm/...
+  place: "«Shatush»",
+  address: "Астана, Қорғалжын тас жолы, 13",
+  mapUrl: "https://go.2gis.com/6rBry",   // 2GIS
 
   // До какого числа ждём ответ (пусто — не показывать)
   rsvpDeadline: "2027 жылғы 5 қаңтарға дейін",
