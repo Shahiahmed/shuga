@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f6ecd9">
+<title>Шақыру жіберу — 60 жас</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Prata&family=Cormorant+Garamond:ital,wght@1,700&display=swap" rel="stylesheet">
+<style>
+  :root{--wine:#7d1d2a;--gold:#b8893a;--gold-dark:#8a6424;--line:#e8d6b4;--ink:#3b2a20;--green:#1f9d55}
+  *{box-sizing:border-box}
+  body{margin:0;background:#f5ead6;color:var(--ink);font:16px/1.45 "Lora",Georgia,serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:720px;margin:0 auto;padding:22px 14px calc(60px + env(safe-area-inset-bottom))}
+  h1{font:400 27px/1.2 "Prata",Georgia,serif;color:var(--wine);margin:0}
+  .sub{color:var(--gold-dark);margin:2px 0 16px;font-size:14.5px}
+  .panel{background:#fffdf8;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:14px;box-shadow:0 6px 18px rgba(110,70,20,.07)}
+  .how ol{margin:6px 0 0;padding-left:22px}
+  .how li{margin:3px 0}
+  .bar{height:10px;border-radius:99px;background:#f0e2c6;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--green));transition:width .4s}
+  #progText{margin:8px 0 10px;font-weight:600;color:var(--wine)}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap}
+  .tabs button{flex:1}
+  .tabs button.on{background:var(--wine);border-color:var(--wine);color:#fff8e8}
+  button,.btn{font:600 14.5px "Lora",Georgia,serif;border:1px solid var(--gold);background:#fff8e8;color:var(--wine);border-radius:999px;
+    padding:9px 14px;cursor:pointer;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px;-webkit-tap-highlight-color:transparent}
+  .btn.wa{background:var(--green);border-color:var(--green);color:#fff;flex:1.6}
+  .btn.wa svg{width:18px;height:18px}
+  button.ghost{background:none;border-color:#dcc8a6;color:#8c7457;font-weight:500}
+  h2{font:400 21px "Prata",Georgia,serif;color:var(--wine);margin:24px 4px 10px;display:flex;align-items:baseline;gap:8px}
+  h2 small{font:500 13px "Lora";color:var(--gold-dark)}
+  .card{background:#fffdf8;border:1px solid var(--line);border-left:5px solid var(--line);border-radius:14px;padding:12px 12px 12px 14px;margin-bottom:10px}
+  .card.sent{border-left-color:var(--green);background:#f7fbf5}
+  .top{display:flex;gap:10px;align-items:flex-start}
+  .who{flex:1;min-width:0}
+  .nm{font-weight:700;font-size:17px}
+  .note{font-size:13px;color:#a58d6c}
+  .pv{font:italic 700 18px/1.25 "Cormorant Garamond",Georgia,serif;color:var(--wine);margin-top:2px}
+  .meta{font-size:12.5px;color:#8c7457;margin-top:2px}
+  .chk{flex:none;width:40px;height:40px;padding:0;border-radius:50%;font-size:19px;border:2px solid #d9c3a0;background:#fff;color:transparent}
+  .card.sent .chk{background:var(--green);border-color:var(--green);color:#fff}
+  .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .acts > *{flex:1}
+  .edit{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .edit label{font-size:12.5px;color:#8c7457;display:flex;flex-direction:column;gap:3px}
+  .edit .full{grid-column:1/-1}
+  .edit .row{grid-column:1/-1;display:flex;gap:8px;align-items:center;justify-content:space-between}
+  input[type=text],input[type=tel],select{font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:100%}
+  .pair{flex-direction:row!important;align-items:center;font-size:14.5px!important;color:var(--ink)!important;gap:8px!important}
+  .pair input{width:20px;height:20px}
+  .add{display:grid;gap:8px}
+  .add b{color:var(--wine)}
+  .foot{text-align:center;margin-top:18px}
+  .empty{text-align:center;color:#8c7457;padding:24px 0}
+  #locked{text-align:center;padding:34px 18px}
+  .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--wine);color:#fff8e8;padding:10px 18px;border-radius:999px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9}
+  .toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Шақыру жіберу</h1>
+  <p class="sub">Шұға Асқарқызы · 60 жас мерейтой · 16 қаңтар 2027</p>
+
+  <div class="panel" id="locked" hidden>
+    <p style="margin:0 0 6px;font-weight:700;color:var(--wine)">Бұл бет жабық · Страница закрыта</p>
+    <p style="margin:0;color:#8c7457">Её можно открыть только по специальной ссылке.</p>
+  </div>
+
+  <div id="app" hidden>
+    <div class="panel how">
+      <b>Как отправить приглашение</b>
+      <ol>
+        <li>Нажмите зелёную кнопку <b>WhatsApp</b> у гостя: сообщение уже готово.</li>
+        <li>Выберите этого человека в контактах и нажмите «Отправить».</li>
+        <li>Вернитесь сюда: гость будет отмечен зелёной галочкой ✓.</li>
+      </ol>
+      <p style="margin:8px 0 0;font-size:14px;color:#8c7457">Галочку можно поставить или снять вручную, нажав на кружок справа. Отметки сохраняются на этом телефоне.</p>
+    </div>
+
+    <div class="panel">
+      <div class="bar"><i id="bar"></i></div>
+      <div id="progText"></div>
+      <div class="tabs">
+        <button data-filter="todo">Не отправлено</button>
+        <button data-filter="done">Отправлено</button>
+        <button data-filter="all">Все</button>
+      </div>
+    </div>
+
+    <div id="list"></div>
+
+    <div class="panel add">
+      <b>+ Добавить гостя</b>
+      <input type="text" id="addName" placeholder="Имя, например: Айгүл Серікқызы" autocomplete="off">
+      <select id="addGroup"></select>
+      <button id="addBtn">Добавить</button>
+    </div>
+
+    <div class="foot"><button class="ghost" id="copyAll">Скопировать все сообщения одним текстом</button></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* Зашифрованный список гостей (AES-GCM). Ключ — только в ссылке после #k=.
+   Обновляется скриптом shuga-private/build.py — руками не править. */
+const BLOB = "cA1GnrdjIcvAykq8zCECL2NzFCBCBhJrcnC0yBAKORvLiF0CqsxTzPcmfedGJuKMG2YUR5qcE-Y0HK5ZZ_r7taccdHkEn4Iz23tB67tQo6BJ1mxDHLSiOGyvinnZ8FxtVBP6y3WZANDZckXPByGYXx9WGkMP508vm0Szp63tWzYTvpkENj_4Gw2r_kRVtWIkWKDDiNbTuy35JxhxpygDrL07MUZrP8NPLYzwKMIW0w4r7DJkjxU0g4P4eFybcnNaUSRBBJWlyXFKRsgD5givVDd-LBmz8apBEW-ym35sLDtEEo-wLFE_6sxdT_eMKp__YDgkhk-W0IdidqwN5R2aqeFYqms4FDu8ExlxZ3y6XJDR-NhcbhMKeugSLJManbKX9ts1AKNvvFGrdmIyTPGtQqm5uhUC3o5qpEEX78nNFW3M0igN35ZkcXVnwm8npaXykpQTPsGEVRgbEkXCKEaPJqjWE8c8sfJfokD858VQNLR2BTqrTS2YQ6ZjFJRFGAvd_uUzaoPbCor7j0tdVIyoEkit4lNCVIuGUmWGOm5MIfn0Z3kb7YtC2uL0_161HBxgGR0sFxLyk2gvYpCziquv6dCX9dYhSo6qmQFyc9bxsFMyMoXZbN6XzDz-xKuEYAa8I2VPKk871bWAmS-C7xyaJam2_4CR-IiKC9uHsiS8EVnQMMdxeqMwuksrp8yEJZN1PiHBa51aDuzc6SzXMZLlRE1o17YtuMrIa5E92KrzrsiXSDine1IzCNsBSuicA1qLS0jSdG06URZ9a5a6RH4blq2FRV2TzSTnA4VS9uiG_PNpvHh2jqAh5BGg1tV3kGqpoMhAZAs8EpYytH5QrvhCLzrPHe11aXoM2pUzsosw-MVri4jC11ChRWTbnny-0_om8AXib3WZAWC3QfkR2x_H6-WHZt1FALOdzD4xVIVBFaQ1HADaHtR105_VS5Tqj7MnBVosV0_U7zQ_LgRLT8dN_UICi9dbKZ8t0mdqBos0WIlhkMbEeuCHxtpT2A1ve6oqnLS6cCN7iPZzb1elcWaeDX1vxP2RIsf3F0vrcIWYuvkhhkpQP0LT2xDmP94iBe_UpBPMpS6QM10B-HnUEYSfma9HzibkCDquEkWt3dGriUdxk02PpsieFclcjJj5nsOr-fhjlTY4dzZF3iJRu2oiwoeMmUInhul5nck45ZT7hgZ-NQ4y9YzeEUIumGmq9GOVY3ckAl4O2Ax59UAF2pneJViKOeFZV947BIxGSxUAc16ABG41LOZxIoHiqJjGUdj59Zwi9vovK9-HxbLRdQCi9NtGcCRJW2n5oBy14iM6xBCiNW7PMaNdAkyEHPJo-Kpm7HCBR8ilT191R39mDjeS2SacxoMekpebOsz_KwRyTejinTAAt8HjQNfwkeviKW3ngjBJ_AOY5KnDVmdmPRSVjm-9Y6QlUTi6iWIrbOSxw0o2EY0PFf8XEl-XwjS3zss82Uc5QLGZf-PKwlOLw7qBlqLqotA_ZaQ4X0CG2il9BB-VItq5tIbvjHHg5QjT_sZfvwD5XAi4QtBYQTl9aIZB9lv0FoJTtxzE2O0Y1IpSa8S8Sv3_Ya56osn7j9DzMaFj7m0V2KSvY1SHzJNmI63oMrR1_FPKUimtZ6UOr7_sAUqoXOv_p7DsRw7ZKvrYIVcpGZTofkWLf4TryXukwDL7m_qLstq8020g2z6gt7Kx5ctqdmE0tvx2hiXaOv7cuMtPAlN0PNr5M1AXYq-MAUqzUjM25nbDrJo6AdfMEOYR2FT7vdMLHqCXHtNQZbrz_iqGqDYWpCEX_RhaF1l7jMxoW6i69jOayRUbJhC3esuUJIbJkvjCrjDFy7foIRZPwomX53PODfB0u7aL9sesXy-rNtKUHLdQRw4mxbSYEsb77S9hSzRkYEB7GjaJ_s8xlLFqAFddQDxpfiLj5YoxDdtzJFunoLyeMWZkGOPPALldVBfaowVemasQMzx6ZrKyQJ3Ep2qKzkt7D24LW9UwpErr6KQzujchZaFthtq87OppE4rNReH7-njee0ndw6Wok1NL-l3yc4wRsDpL5pR9hid6JCC1JQzPP6cwcLXZxajQPvXDxaSHkk7hrj31oS_YP8aAwYyy2N4c24Ocb6-9FL68b_01zuNB5VhwOOaZU3U_WcGuJP_CSxxSiDo4L2DK1kY5VCyHPwuW1RMHvNOYo50Rp6yGQwhTz5I4BLpNJulaXtJwAiJKjsQmVHP_aMQ5Q3EU30ZCMnbifm6lSfsFnafGMppI1aKJcg1I9K4ATQc0kcpqbULbVYzFjA1to5WRc_Ayw8wdvZvkLg0v7GqMTcr2DHbcrce3ZiC9qa6l7-QuK8DpLyHaf4zkEC1uNTbcTYD6kZEhjpkeXb-EnlonaEA-QGqxGLoxq64ltWFoY3S2OsYhtov6LngkB4EUfDNLZmVJsrgLrm6TOuY3a0pRKdkRhgw_c7XQx6sVq6WYkTdoaHHHpIsmMbwaMsGTHMmFYE9P2yNlgtYfTIWhjH_gTCZu2HIYlZHU7Ue111yIoNIMTi0hVzpvAQnXN6dDrVtBcjwMtSnsZnyZRhhihhFG6vEaZvtZtx9HG1sdDzWQu-OSv5C2YXGYUfy8bOE3UPjKuyTey4AAlEGCMmCzPaCl9h773p307wLcclu5-B3i3Xj59rNlN5uElNVTivBpQ7FZqCWIjGTxs1YGE5GR1SxaYfZqYHiAt7lGGZHV8tCNI60pRd0zkRrKNwvGFxQOGgH1EcDJSRSW44P-hfDES6aWyj8NZB-zOcyMwbfeU8xgu_JZav_QvNTseYCkDDtkiJdbcET62ZREqY-1gvZ1lC7pfvU4rXDnN-rhBxYpOCinI4-KcJTtKJECelYV3-6lxj46xN4PKlebegBSCbrb_iZGLu8bk-HquNlG2er-uDPhV6ZhI_d4yj-Il9qHf4-rbw8HI3MKh1_XtWx6fBwa35vmz6Hy_NHUQ7Pzm4dWaxA962cDc1XDnTggNSPopDgUi8j4vl_DvH2O50IpI-yUp2HIlSmQ-tSA3pdIF-m_PuZlAeo99Gk6fj_-N7YKlpfJKv8l82_ykyfDWL0oUkKAir0td_Ea9_OyqBCXIPvJQ_L-rFe5xHYaAxeGsxl-ut_vmbz5hqN8ip1fExBCW-_jdHMKZbvdh_PvdapiXLwFEU9kwZKYt30TJQTrHzQaLvJdbqJAJh-5CKKyNygCLcpZmIKu5zJD8RPfSJ012-EV0z1rKrRfr-yzCwxQUurmY-CE1OQaQDhinI2l0Qj4HzXuHL9eblZLQI_hLSHuMwCJ--JSfi__Q_qFsEAavdE593F965hdyMSL4SARzWZGT_k6qKuBeLgL20R6S1Rgp1oilYQfGylDFpIed8d6IkrSRQonpvFR8YMq7h1CLgRigktDMEENCqXFFNyoeagW4_dvxOMlVNmgNskNgEuFlDjNxAd7UP1S_p9jizLnPEeTwRZ7T0f3MMEG4JpPrW_goBIk0pZ6toYPypnsYrdluL3waIKlp7VRxJW1QelpbnYdkgx0h0H9sCFT4MxBoNsAIsNnV6qVcYeaCQ5jUfjlPjumW4nTPcmE_T4gQpSO3iJxyfV2THG_L8BjSHhf-L73ArC-HyAaZbdFFLe48AKsgFEehPOI5IlJZZtobIefncfmxH34MMXrbFAE4oYDQfEke4ebepI_Xa60DaFZ1tyXHHGpJA-XUD6qBnECEJjm48x9BvK27CyRGP5-CMjlzt5jrznJ9VaOJ_QOd7rizvKBLZWJENLKURtE-FV3N0pxnEYZQaCS8Fq6hm4Sy5NT6IfhmOZhLuWsuzXz82hURkSoWv6zbcdXQn-0ed2ffqKLmttWSKzm3PHWUtrI0eUGy_vACp2jhxnBZVaUsyVTa33Rmzc3-X050Wn5Gap-FB61rXf3923m7Dbbkmgbc3kTBLNz7icb12IL17qmuMOp2q5ugFowL-y61c__LxydUbc7SENdoNgplsGeS7KoGdjH2XR_jU6FxzD21Gw2T60IeEKTBIcNktWZv2Uda4KH0GpCFm2j3E-RdEl4dAY0TKvICDe0u7ULmnPfmBeo4E3svOJJRccVG-CV_t_K2lTLQrFOrN-khDGq-ElRLlvac88gk5k0neyt9JGbrtWw_utrspG58cjVN5euvR5BFCVikW0xzNnzlfZYd34Xjt2M7mk7BaUJADGFku0SvJy8OL1RErtJ97BP7iJeLRN3R1FBPk_G6ArKJRNceKUcAUkKeqppcuII1ZUAkYgm2rhV3kZ42gPS3FQahl4G2yxqO93DKOlujgMoSsWUczQCiI4ORupQbS0nov9QIOdwvCPIofCW83g3Fa1uZwNS1n5icew44cpNPz1orpQ3ZnWWj_40W1cr9dAj8KE9Wc2pVkYZsWTwaxOyWVnKLW-ndwvsKSo4P2WEnV3P511V_OZXNCwZxbILmwXIHmUT_TyFZMK_1Aes0aIeXAebL7txetNOWg5vThlgUZH3CbIqT-PFXtRow6xiRs5AK4paRMQZtic3ZWOzNJdK3Zh46UTH5rwld8pM-PU8msk-e2nr7JdCmnqtlwbeb4hhcn-S0XGpXfX2uubV72CY9BMc9ZTbUe0xgGP-OJCOzrVZh_uE3k7o3yWYqKeRLiik53_TeUSJC_tuyd1nS3uer8fvfEh5mgDq3kI9sE43id-_qC92jwSQGXxjvuJpdtuCfIhcL5SZSen03-UALJwgOdatTMuFgvgnMql3MKF7ZpyQ2Sk6SzDfzMNH20g5BaSXUtlT2hsIfQfNxX0MfHertIKaxDKImTRvU393OrBexKD2U2aaOxT-oxQpF4Kc_xHA_-YZ6diaEeHkuEP17jj9sv9OwYRh7tq1On-EEa3LdHi-33QISuOYD0FbTikNdMGk-3hs0aR3klgq3r7RcW4ssV-Grx6k4SQuL8G27ocB4b543WsD78cOfSPBKFgbqZOi_ATJ9-n0EZmm9gfTJY6ofG4G8k0TF5pX9NO_GvLKlOsZkTyeIiTjfLq4GzVpse1IWSre8T3IwsLGXfaRaxxYtn3pDDBOOrWDs-g1Wc-zz2TnJ9zA8fhNftpJqc635aQPOYzgzjcWsAPqXA3YFtLBh98VDiy5iL2LoNwWwOQMvc26pB8rxGt4GuPWcWczkDypbqnPmP723gcAZY4fqzNsvb0JMiK1BmwIl5ina84aoGuA4Xn6fLa5uSOj6gfjjJ_T80IupUhpuD8YB8kH4p3BheW7uY8QY0fVUzAMC4OIsp7byZNN9rw4qaVP0mYs9wiz8T807zTbOoFzBM9aMgsh1KOsivW9uOQhAV9_GShUvqmVREa6iy6j7e27yOBQit5repqGd3Uv7KyZwAsgbkNMfvzvzUtceCqOW2yj_DkygRLJlTN8Sg6MVQuC2R9Rc2QOXp1Z2rDw4wxmxwbJ15HoB6wUlhL6_KvOxr4GpjQYaPdm9ZmozlIe359tvad7xvhZ7KA1ELMj_HEKo1kU-9fd44Rm4nliX4oGhdWV3MFC81aleDpLuimpwMax_lExSKdWsIbAbLgmz9chKmJDQG8ppSd93Usu7RQ_5xM9YnQ9YZu74vcQWXee_-R2_1kv7_TiLvAVmHE7AxqWe1Kmqu-rE9qoKdsyIwGZe42ytkOjrKdtiPdOLuKUTwHEOElD7tCuuNO_rto1u1gfPOFxSgJ3_E9FkcwTItQhY4c1ysd804_7z-QxT3Yp5SUdP2DWlAwMUdgPxhvR-XGePn_ccd49luQAVqv1bSFSy1J9HrSW3a86IJtEKbkoG6qHBJeRWK_QBO-58JdKV9H43MH3znYXSgZQez8Ec1jKEgh7reRLOOL7OkHLjjaedzD2oDPMd_M5v3j4M2DUd8jLZwxw3wIGhth2AsGramomT1DdW8BTLoBKs1UTy2X9aGRdgOJ0EOTLvnH_3CyRz1fCLrviHQlOhp46abHWTM3UbzgTETBkE01rhZmLTIds-A84vmsgiiqPKPIWaCMw-Gv2eNkjtE3ALFNkMQPGUuUd2V6HpzWOF4M31w-JhNSOqaSq4ONvcNS9O8qgAn91Kj8h-7LWBv1fkaqqPn96qXcuenoGkAIpqCTyHm3ARG9d9UT84oQEgdN9TEPhVyGCRSHdi52RKy9oGKcBL_74qORZMkfB64z0TtXejJs9YJf1q1jP6RxgoOfiIEGDvl14Jl4dMl4dpei_J0HlTR_PsDCdE8Bo97ZTNd5tl7KQ3qkBNDIYPSGQOs5dT_rfgz63kEQMMu8-gYXrSa3e6fy1c4ryKUdxlQ77uLHKKrGMKcXTYZrDYMKb_qtxnav8pmgGF5RL4RaULHEfFrHAX7KBuusIqD4zvzi4epqyLeDRuvKYg0xqHYQIp7jAd9-74kFq82tBcRrIrapwXxVBhfi0RbuV77GPb3RWId5KNG_6pjlUjm-wji5hs0DDm7G9uXCNMgLr-7kF43ASn5jUb0abn1hw2KorgUW0pbMtUAWKLTs1LVO5mtkM2PjwZjBPXGem_olDnbXg-O5nn8J317OfjNjDvSglyARetmlUki5uFXd4v6sibdLHkcN7ViHSrlSJ9pduKpkroGoz6dNIE-0YLNMz85RIRABwFnREfVEb7uLSe85nmPNl21Jg48Qi6xYPo93QT3PNytsBn_TFH7kkETREvQNEujrzZFoQQUD5GluKa3wqQ6yvZkaIyE61daqfnkrtiiCdPpQGGbKFF2xSeNC2YNcszYkcm_Dk-Vnu1TNjg0ykAG0tDpGHp1aHrUBITdMAIKj7v9wkWckUxQVlYEDHtky5XvVI7pYRGsfYrHU9FMjllCyBf2iCVxODf0cjEyQuHpEffA1qH6Yj9bU281y0QNdWsnCCc3C2XCZPnunPXtaX6EgtKwd88pvGbyxPruv6kj3VYehKrS4YhzN-UaHCt9049Hy3ssFkXSSyOa_EhPRloFT423nelsAXljuEktMWskIqgM0hQFImC72E7PLW-exAgw7nz7_u7yh0Fw0zu5v4-y4EFAbwKCql7Q7E7rpcbSuGxMl5tgfsUyEVdZfET_dVfDHwGcefOQfuCjzTsvUsxxA3gnt1p3-ru1HyH8QgszjIuNzBb4f2SaTCs9R1h0lEwnJlHsr2lni0jpHaiglK3Ejplt1ua6cM1LKG4VvzmoEZ8ByS4LZIIzZiUWyXbmMq-wN4-nlwS4BvoNymnPJ0008UoSGl__UNkgl5pixr1mtNv8xuu5_mM1j--qnfPXADQJzsqiYXKafIVvnAPlK1uZjlHGJtBOScr3fhk-JzcZ6r9BfaApTWYWtfe63MBClB-LR1WKh5CdIyyacLYciD49uQOMav_Ebhdd1zrtakNLR-IvgYz57UQOgoSuiJ2-a8k7sw8Osd9SEE_wtYIt5uzCVqQmQzrlCt-3NZID2gvtZW2efV9fpQDsNxO_xEiG8XDySjjW-50cNF7flybng-HcEYUF0MyJtNGsNtYE-NwymvxlGXE39_UR_Wy-3h8yesC6mzk8UaH7ecZU5mlIEAWteAmyY2jVcCLa-hA4oPMckvAmBfKoH2btJnueWWqfPJk-MizTV5P7CgfyYyIc10BJijJ0FrxvT2jiT4YNCqVGsTWv9bFoh3EFoAiR91BsSjFEqnkTrSJ0qm9KjtyeIg4-1dmY7flayIByjmBSXwN9pDI44zTCLgMWUYqJdRd2fb74n8EnrQW2m2jLxnNc-u0DonU9PwsnDJO5ouHnapGn8YPDCVLM1Dtj5zvWc2ZP3yUIczQ3NBdZT5W_jDT3PMjZqZPIHM0eFTk3v8rF7mEwg-C98Cic_DNSF_NSS9YX9D9kgfDBYwyJxtlqn3HWOEx2vpFOd7wgoU69_fcILbD85utXQtI64-LvlNcHRnWiHEm77S9FslqJuki59tg-PTO3DucVzhygK_lVFEVdocvuhfl5-ynmLu9OUqDaZKH6JmKp60leITIMbiXu9SyqytOWGnlSAD1B6djqlIE6tV-Wa4D9DuuRFEtzx3SnOUNv3GZFrbw-Vjve4-MPGsxWDaWhmwLFXHYTaFeX7KzfPETz6ySJrwOfLVh3YzNrXB2VBSAgOgh2vtOji1cLC-zB4ZnTZbdCTIzV7_D3YzSVSBdj8nRrtV69t_mxRTs3D7jfu3pSYqCPXPtahemejUPO6guA70_45tAFueBUKZ4I38-WSvQlxyzt1mH57VjcxmVjUMsWWcZItVU_wsYtNxJfwqPzLVWoYozP_SiNUP0hnE8Qt8_TySt2_tylD76CULx_qdjsNGS1oMWa0ZixxidHgHGnNZXoKanvTjpVm9ZmZlzQwXzRHbZVvKT9u5T6iH7yLsu6szRM4v6oJTcJT7NwFIPOCggT6f_mvupbr5cVrBJlJEVmsP_JCfgQXmuwSaOoywDWjP8iG6RYSMF6uB7PyivTAawXeyqfx43kHk3YbzTIv5odyH4aJAjNzJBJRlyNwLh3weyq4K6LwuKMbhN1QT8LsYbL3WsURrfxHOS05DROMSzNoHRvlaFd8d7M6DIAKEqMEMUD5tiQzwZ6Cw97gPwDg-b_Nby33z9X5h2ByfSas6kLAwPTGzylxUaHSGMrmt5MC5x6mhhk2fU_OkcabkGhMgezzQqYsi4remnexqeXbRdMZ7ztHEWz2Rl3WTCSutLxqpTXxqupAPoEWnY3W4Q6g5H69tzhcWi7zaLPirWWZ9CrJVl6PIefVMNQa1q8BCVF1OVAwh4q30UQxLaxZVSaRsWYOSnXIWXnopBdm2uTiKOvs_DzWNCMukFQXp1hzqOsFv2Jr2W6ZORPCRh-kCNQXr4DrLeM8j9TVEb1Migaz9KqyB7e3Cgt54iq5KLsf68Rdz29oUhXz6kFgcP9NvSda-AIUypbDGuTvAb3evmGkZiWVORaukiiYL-6uRAYXpYgwWpgCZhGlKyhE2KcGMgy4bCgfPZ-bwts-nkoVMJEtXlC8a7gQfAamrCz0A7nbncj2TPR7x2vfTMfYN8dDjZ0sMad9Qt2JXETCOz56eEAaS51Z-3QNYlE4BGX7cAAqQ8IJ2rZSYiMw8RB-WXPYFixJ_-FRaiFcJeC88KEvwo-EoNGZz7tW4vA1zZp-IkZjDz-foNoeSPeivFOAHLErtbe-H5b1IOOIVw64ofLRvraPGw0tX8J4TIIjwnYKuIJdTgXmyMOuoG_MXpNO1MFIrsvW6I5SZnANzkf8SazWSIEi5_PnjrL8U_5b2-etj7sGeiR6sKrPZEs2x_dXBqRRZoz6yyi2JouUi9bqqhgWDfGQgA1PWp6IJa2KdhHFBRoKhzT5Nopc62EfK0KRkv8HKZ8vpu3HZc1Kh63nwZq3V1zFE1U6dEFPNrvCBQRLlNyBrZgvdXUVkAbiKpvlqQUFA0EThPhFJ_hP7pJcqOf9i5CePjImEiS03-77ji2hI-9R7f2awoh2v3eg5m4uicORNmdUBFMt0EL22XrKWQWLOUIheK3l2QiLkrpH_gssTEATOjnG6ayDLZXF5WGQZjWn1E0NBLnJxleKi5Apo6u9DCMVHjc_U06hF86jaXdqp9dKMshapw7zn9ZzIsyu6es7V7NxTUBwWLa4fFHQTSF2vsH5H42Brz2tls6IP-gnhAxbq-aSrZX7j0TJZl6HowVqPevrnRtfEeHVYBcbG_89gjeTVDMaaO9S7mJ3yChVykiPp_91IV3cCnN711ftwbLljI3r-wr6SVyEsLHIey0sGCq6DCK8md0asu1r3-8KHtU5XKNkH49am_biWsjjG-pxJ05AEBvUW0kd-BbKsKwJK7veNgBASLTwzTb6OZck2R5IIfqddsJa4";
+
+const SITE = location.protocol.startsWith("http") ? location.origin + "/" : "https://shuga-60-jas.netlify.app/";
+const KEYK = "shuga60_qkey", STATE = "shuga60_qstate_v1", FILTER = "shuga60_qfilter";
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const unb64 = s => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
+
+async function unlock(){
+  const m = location.hash.match(/k=([\w-]{40,})/);
+  const k = m ? m[1] : localStorage.getItem(KEYK);
+  if (!k || !BLOB || !(window.crypto && crypto.subtle)) return null;
+  try {
+    const raw = unb64(BLOB);
+    const key = await crypto.subtle.importKey("raw", unb64(k), "AES-GCM", false, ["decrypt"]);
+    const pt = await crypto.subtle.decrypt({name: "AES-GCM", iv: raw.slice(0, 12)}, key, raw.slice(12));
+    try { localStorage.setItem(KEYK, k); } catch (e) {}
+    return JSON.parse(new TextDecoder().decode(pt));
+  } catch (e) { return null; }
+}
+
+/* ---- то же кодирование, что читает сайт (index.html, ?i=) ---- */
+function code(x){
+  const bytes = new TextEncoder().encode(x.g + x.tone + (x.lang === "ru" ? "r" : "k") + (x.pair ? "1" : "0") + x.name.trim());
+  let bin = ""; bytes.forEach(b => bin += String.fromCharCode(b));
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+const link = x => SITE + "?i=" + code(x);
+function dear(x){
+  if (x.lang === "ru") return x.tone === "w" ? (x.g === "f" ? "Дорогая" : "Дорогой") : (x.g === "f" ? "Уважаемая" : "Уважаемый");
+  return x.tone === "w" ? "Қымбатты" : "Құрметті";
+}
+function message(x){
+  const n = x.name.trim();
+  if (x.lang === "ru")
+    return dear(x) + " " + n + "!\nПриглашаю Вас" + (x.pair ? (x.g === "f" ? " с супругом" : " с супругой") : "")
+      + " на мой 60-летний юбилей, который состоится 16 января 2027 года.\nВаше приглашение: " + link(x);
+  return dear(x) + " " + n + "!\nСізді" + (x.pair ? " жұбайыңызбен бірге" : "")
+    + " 2027 жылғы 16 қаңтарда өтетін 60 жас мерейтойыма шақырамын!\nШақыру билетіңіз: " + link(x);
+}
+function waUrl(x){
+  let ph = (x.phone || "").replace(/\D/g, "");
+  if (ph.length === 11 && ph[0] === "8") ph = "7" + ph.slice(1);
+  if (ph.length === 10) ph = "7" + ph;
+  return "https://wa.me/" + ph + "?text=" + encodeURIComponent(message(x));
+}
+
+/* ---- состояние на этом телефоне: отметки «отправлено», правки, новые гости ---- */
+let base = [], st = {sent: {}, edit: {}, removed: {}, added: []};
+const openEdit = new Set();
+let filter = localStorage.getItem(FILTER) || "todo";
+const saveSt = () => { try { localStorage.setItem(STATE, JSON.stringify(st)); } catch (e) {} };
+function guests(){
+  return base.filter(g => !st.removed[g.id]).map(g => Object.assign({}, g, st.edit[g.id] || {})).concat(st.added);
+}
+const byId = id => guests().find(g => g.id === id);
+function patch(id, obj){
+  const a = st.added.find(g => g.id === id);
+  if (a) Object.assign(a, obj); else st.edit[id] = Object.assign(st.edit[id] || {}, obj);
+  saveSt();
+}
+
+function toast(t){ const el = $("#toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove("show"), 1700); }
+async function copy(text){
+  try { await navigator.clipboard.writeText(text); }
+  catch (e) { const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); }
+  toast("Скопировано");
+}
+const sentDate = ts => { const d = new Date(ts); return String(d.getDate()).padStart(2, "0") + "." + String(d.getMonth() + 1).padStart(2, "0"); };
+const WA_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.2Z"/></svg>';
+
+function render(){
+  const all = guests();
+  const sentN = all.filter(g => st.sent[g.id]).length;
+  $("#bar").style.width = (all.length ? sentN / all.length * 100 : 0) + "%";
+  $("#progText").textContent = "Отправлено: " + sentN + " из " + all.length
+    + " · гостей: " + all.reduce((s, g) => s + (g.pair ? 2 : 1), 0) + " чел.";
+  document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.filter === filter));
+
+  const shown = all.filter(g => filter === "all" || (filter === "done") === !!st.sent[g.id]);
+  const groups = [...new Set(all.map(g => g.group))];
+  let html = "";
+  groups.forEach(gr => {
+    const items = shown.filter(g => g.group === gr);
+    if (!items.length) return;
+    html += "<h2>" + esc(gr) + " <small>" + items.length + "</small></h2>";
+    items.forEach(x => {
+      const sent = st.sent[x.id], ed = openEdit.has(x.id);
+      html +=
+        '<div class="card' + (sent ? " sent" : "") + '" data-id="' + esc(x.id) + '">' +
+          '<div class="top">' +
+            '<div class="who">' +
+              '<div class="nm">' + esc(x.name) + (x.note ? ' <span class="note">· ' + esc(x.note) + '</span>' : '') + '</div>' +
+              '<div class="pv">' + esc(dear(x) + " " + x.name.trim() + "!") + '</div>' +
+              '<div class="meta">' + (x.lang === "ru" ? "на русском" : "на казахском") + (x.pair ? (x.g === "f" ? " · с мужем" : " · с супругой") : "")
+                + (sent ? ' · <b style="color:var(--green)">отправлено ' + sentDate(sent) + '</b>' : '') + '</div>' +
+            '</div>' +
+            '<button class="chk" data-act="toggle" title="' + (sent ? "Снять отметку" : "Отметить как отправленное") + '">✓</button>' +
+          '</div>' +
+          '<div class="acts">' +
+            '<a class="btn wa" data-act="wa" target="_blank" rel="noopener" href="' + esc(waUrl(x)) + '">' + WA_ICON + 'WhatsApp</a>' +
+            '<button data-act="copy">Копировать</button>' +
+          '</div>' +
+          '<div class="acts">' +
+            '<a class="btn ghost" style="border-color:#dcc8a6;color:#8c7457;background:none;font-weight:500" target="_blank" rel="noopener" href="' + esc(link(x)) + '">Посмотреть</a>' +
+            '<button class="ghost" data-act="edit">' + (ed ? "Закрыть" : "Изменить") + '</button>' +
+          '</div>' +
+          (ed ?
+          '<div class="edit">' +
+            '<label class="full">Имя (как обращаться)<input type="text" data-f="name" value="' + esc(x.name) + '"></label>' +
+            '<label>Пол<select data-f="g"><option value="f"' + (x.g === "f" ? " selected" : "") + '>Женщина</option><option value="m"' + (x.g === "m" ? " selected" : "") + '>Мужчина</option></select></label>' +
+            '<label>Язык<select data-f="lang"><option value="kk"' + (x.lang === "kk" ? " selected" : "") + '>Казахский</option><option value="ru"' + (x.lang === "ru" ? " selected" : "") + '>Русский</option></select></label>' +
+            '<label class="full">Обращение<select data-f="tone">' +
+              '<option value="o"' + (x.tone === "o" ? " selected" : "") + '>Құрметті · Уважаем' + (x.g === "f" ? "ая" : "ый") + '</option>' +
+              '<option value="w"' + (x.tone === "w" ? " selected" : "") + '>Қымбатты · Дорог' + (x.g === "f" ? "ая" : "ой") + '</option></select></label>' +
+            '<label class="full pair"><input type="checkbox" data-f="pair"' + (x.pair ? " checked" : "") + '>' + (x.g === "f" ? "Приглашена с мужем" : "Приглашён с супругой") + '</label>' +
+            '<label class="full">Телефон (необязательно, чтобы сразу открыть его чат)<input type="tel" data-f="phone" placeholder="+7 701 000 00 00" value="' + esc(x.phone || "") + '"></label>' +
+            '<div class="row"><span></span><button class="ghost" data-act="del">Удалить из списка</button></div>' +
+          '</div>' : '') +
+        '</div>';
+    });
+  });
+  $("#list").innerHTML = html || '<div class="panel empty">' + (filter === "todo" ? "Всем отправлено! 🎉" : "Пока пусто") + '</div>';
+
+  const sel = $("#addGroup"), cur = sel.value;
+  sel.innerHTML = groups.concat(groups.includes("Другие") ? [] : ["Другие"]).map(g => '<option>' + esc(g) + '</option>').join("");
+  if (cur) sel.value = cur;
+}
+
+$("#list").addEventListener("click", e => {
+  const el = e.target.closest("[data-act]"); if (!el) return;
+  const id = el.closest(".card").dataset.id, x = byId(id); if (!x) return;
+  const act = el.dataset.act;
+  if (act === "wa") { st.sent[id] = st.sent[id] || Date.now(); saveSt(); setTimeout(render, 300); }
+  if (act === "copy") copy(message(x));
+  if (act === "toggle") { if (st.sent[id]) delete st.sent[id]; else st.sent[id] = Date.now(); saveSt(); render(); }
+  if (act === "edit") { openEdit.has(id) ? openEdit.delete(id) : openEdit.add(id); render(); }
+  if (act === "del" && confirm("Удалить «" + x.name + "» из списка?")) {
+    if (st.added.some(g => g.id === id)) st.added = st.added.filter(g => g.id !== id); else st.removed[id] = 1;
+    delete st.sent[id]; openEdit.delete(id); saveSt(); render();
+  }
+});
+$("#list").addEventListener("change", e => {
+  const f = e.target.dataset.f; if (!f) return;
+  const id = e.target.closest(".card").dataset.id;
+  patch(id, {[f]: e.target.type === "checkbox" ? e.target.checked : e.target.value.trim()});
+  render();
+});
+document.querySelector(".tabs").addEventListener("click", e => {
+  const b = e.target.closest("button[data-filter]"); if (!b) return;
+  filter = b.dataset.filter; try { localStorage.setItem(FILTER, filter); } catch (er) {} render();
+});
+$("#addBtn").addEventListener("click", () => {
+  const name = $("#addName").value.trim();
+  if (name.length < 2) { $("#addName").focus(); return; }
+  const id = "a" + Date.now();
+  st.added.push({id, group: $("#addGroup").value || "Другие", name, g: "f", tone: "w", lang: "kk", pair: false, note: ""});
+  openEdit.add(id); saveSt();
+  $("#addName").value = ""; filter = "todo"; render();
+  const card = document.querySelector('.card[data-id="' + id + '"]');
+  if (card) card.scrollIntoView({behavior: "smooth", block: "center"});
+  toast("Добавлено. Проверьте пол, язык и обращение");
+});
+$("#copyAll").addEventListener("click", () => copy(guests().map((x, i) => (i + 1) + ". " + message(x)).join("\n\n")));
+// вернулись из WhatsApp — обновить отметки
+document.addEventListener("visibilitychange", () => { if (!document.hidden && base.length) render(); });
+
+(async () => {
+  const data = await unlock();
+  if (!data) { $("#locked").hidden = false; return; }
+  base = data;
+  try { st = Object.assign(st, JSON.parse(localStorage.getItem(STATE)) || {}); } catch (e) {}
+  $("#app").hidden = false;
+  render();
+})();
+</script>
+</body>
+</html>
