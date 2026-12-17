@@ -865,7 +865,10 @@ const TEXT = {
     leadOne: "Сізді 60 жас<br>мерейтойыма арналған<br>дастарқанымның қадірлі қонағы<br>болуға шақырамын!",
     leadPair: g => "Сізді жұбайыңызбен бірге<br>60 жас мерейтойыма арналған<br>дастарқанымның қадірлі қонағы<br>болуға шақырамын!",
     hintTo: "сізге шақыру келді",
-    footerOne: "Сізді асыға күтеміз!"
+    footerOne: "Сізді асыға күтеміз!",
+    // семья: одно приглашение на два имени («Мақпал – Минур»)
+    leadFam: "Сіздерді 60 жас<br>мерейтойыма арналған<br>дастарқанымның қадірлі қонағы<br>болуға шақырамын!",
+    hintFam: "сіздерге шақыру келді"
   },
   ru: {
     title: "Приглашение — Шұға Асқарқызы, 60 лет",
@@ -908,11 +911,14 @@ const TEXT = {
     again: "Изменить ответ",
     footer: "С нетерпением ждём вас!",
     // персональная ссылка
-    dear: g => g.tone === "w" ? (g.g === "f" ? "Дорогая" : "Дорогой") : (g.g === "f" ? "Уважаемая" : "Уважаемый"),
+    dear: g => g.g === "p" ? (g.tone === "w" ? "Дорогие" : "Уважаемые")
+             : g.tone === "w" ? (g.g === "f" ? "Дорогая" : "Дорогой") : (g.g === "f" ? "Уважаемая" : "Уважаемый"),
     leadOne: "Приглашаю Вас<br>на праздничный дастархан<br>в честь моего 60-летнего юбилея!",
     leadPair: g => "Приглашаю Вас " + (g.g === "f" ? "с супругом" : "с супругой") + "<br>на праздничный дастархан<br>в честь моего 60-летнего юбилея!",
     hintTo: "Вам пришло приглашение",
-    footerOne: "С нетерпением ждём Вас!"
+    footerOne: "С нетерпением ждём Вас!",
+    leadFam: "Приглашаю Вас<br>на праздничный дастархан<br>в честь моего 60-летнего юбилея!",
+    hintFam: "Вам пришло приглашение"
   }
 };
 
@@ -925,7 +931,7 @@ const TEXT = {
   const params = new URLSearchParams(location.search);
 
   // ---- Персональная ссылка: ?i=<base64url от "ПТЯС" + имя> ----
-  // П — пол (m/f), Т — обращение (o — Құрметті/Уважаемая, w — Қымбатты/Дорогая),
+  // П — пол (m/f) или p — семья, два имени в одном приглашении; Т — обращение (o — Құрметті/Уважаемая, w — Қымбатты/Дорогая),
   // Я — язык по умолчанию (k/r), С — с супругом/супругой (0/1). Ссылки делает файл «ссылки гостей».
   const guest = (() => {
     const raw = params.get("i");
@@ -933,7 +939,7 @@ const TEXT = {
     try {
       const bin = atob(raw.replace(/-/g, "+").replace(/_/g, "/"));
       const s = new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0)));
-      const m = /^([mf])([ow])([kr])([01])\s*([^<>]{1,80}?)\s*$/.exec(s);
+      const m = /^([mfp])([ow])([kr])([01])\s*([^<>]{1,80}?)\s*$/.exec(s);
       return m ? { g: m[1], tone: m[2], lang: m[3] === "r" ? "ru" : "kk", pair: m[4] === "1", name: m[5], key: "_" + m[5] } : null;
     } catch (e) { return null; }
   })();
@@ -967,9 +973,10 @@ const TEXT = {
     if (guest) {
       const n = esc(guest.name), dear = t("dear")(guest);
       $(".greeting").innerHTML = dear + ((dear + n).length > 20 ? "<br>" : " ") + n + "!";
-      $(".lead").innerHTML = guest.pair ? t("leadPair")(guest) : t("leadOne");
-      $(".cv-hint").innerHTML = '<span class="cv-to">' + n + ',</span>' + t("hintTo");
-      if (!guest.pair) $('[data-i18n="footer"]').innerHTML = t("footerOne");
+      const fam = guest.g === "p";
+      $(".lead").innerHTML = fam ? t("leadFam") : guest.pair ? t("leadPair")(guest) : t("leadOne");
+      $(".cv-hint").innerHTML = '<span class="cv-to">' + n + ',</span>' + t(fam ? "hintFam" : "hintTo");
+      if (!guest.pair && !fam) $('[data-i18n="footer"]').innerHTML = t("footerOne");
     }
 
     $("#dPlace").textContent = pick(CONFIG.place);
