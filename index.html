@@ -9,6 +9,7 @@
 <meta property="og:description" content="Сіздерді 60 жас мерейтойыма арналған дастарқанымның қадірлі қонағы болуға шақырамын!">
 <meta name="theme-color" content="#f6ecd9">
 <meta name="color-scheme" content="light dark"><!-- телефон в тёмной теме не перекрашивает страницу: дизайн остаётся светлым -->
+<meta name="darkreader-lock"><!-- расширения/браузеры с «тёмным режимом сайтов» (Dark Reader) не перекрашивают страницу -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,600;1,700&family=Prata&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -368,6 +369,12 @@
     .reveal{opacity:1;transform:none;transition:none}
     .cover .seal{animation:none}
     .petal{display:none}
+  }
+  /* Тёмная тема телефона: сайт сам объявляет, что поддерживает её, и остаётся тем же светлым —
+     так браузеры с «принудительной ночной темой» (Samsung Internet и др.) не затемняют страницу. */
+  @media (prefers-color-scheme: dark){
+    :root{color-scheme:light dark}
+    body{background-color:var(--cream);color:var(--ink)}
   }
 </style>
 </head>

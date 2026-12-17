@@ -7,6 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#f6ecd9">
 <meta name="color-scheme" content="light dark"><!-- телефон в тёмной теме не перекрашивает страницу: дизайн остаётся светлым -->
+<meta name="darkreader-lock"><!-- расширения/браузеры с «тёмным режимом сайтов» (Dark Reader) не перекрашивают страницу -->
 <title>Шақыру жіберу — 60 жас</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -60,6 +61,12 @@
   #locked{text-align:center;padding:34px 18px}
   .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--wine);color:#fff8e8;padding:10px 18px;border-radius:999px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9}
   .toast.show{opacity:1}
+  /* Тёмная тема телефона: сайт сам объявляет, что поддерживает её, и остаётся тем же светлым —
+     так браузеры с «принудительной ночной темой» (Samsung Internet и др.) не затемняют страницу. */
+  @media (prefers-color-scheme: dark){
+    :root{color-scheme:light dark}
+    body{background-color:#f5ead6;color:var(--ink)}
+  }
 </style>
 </head>
 <body>
