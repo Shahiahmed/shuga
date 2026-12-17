@@ -64,6 +64,10 @@
   /* имя гостя на обложке (персональная ссылка ?i=...) */
   .cv-to{display:block;max-width:320px;margin:0 auto 2px;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:700;font-size:27px;line-height:1.15;color:var(--wine)}
   #openBtn{margin-top:14px}
+  /* Samsung Internet: ссылка «открыть в Chrome» (его ночной режим перекрашивает сайт, отключить это с сайта нельзя) */
+  .cv-chrome{position:relative;z-index:2;display:inline-block;white-space:nowrap;margin-top:16px;padding:6px 14px;border-radius:999px;
+    background:rgba(255,250,240,.75);color:var(--gold-dark);font-size:13.5px;line-height:1.35;text-decoration:underline;text-underline-offset:3px}
+  .cv-chrome[hidden]{display:none}
 
   .envelope{position:relative;z-index:2;width:min(310px,80vw);aspect-ratio:3/2;margin-top:34px;perspective:1000px;cursor:pointer;outline:none}
   .env-back,.env-front,.env-flap{position:absolute;left:0;right:0;border-radius:10px}
@@ -634,6 +638,7 @@
   </div>
   <p class="cv-hint" data-i18n="coverHint">Сізге шақыру келді</p>
   <button class="btn" id="openBtn" type="button" data-i18n="openInvite">Шақыруды ашу</button>
+  <a class="cv-chrome" id="openChrome" href="#" hidden data-i18n="openChrome">Бет қараңғы ма? Chrome-да ашу ›</a>
 </div>
 
 <!-- ================= Page ================= -->
@@ -835,6 +840,7 @@ const TEXT = {
     openInvite: "Шақыруды ашу",
     invite: "ШАҚЫРУ",
     coverHint: "Сізге шақыру келді",
+    openChrome: "Бет қараңғы ма? Chrome-да ашу ›",
     greeting: "Құрметті туған-туыс,<br>достар және әріптестер!",
     lead: "Сіздерді 60 жас<br>мерейтойыма арналған<br>дастарқанымның қадірлі қонағы<br>болуға шақырамын!",
     dateLong: "2027 жылғы 16 қаңтар",
@@ -884,6 +890,7 @@ const TEXT = {
     openInvite: "Открыть приглашение",
     invite: "ПРИГЛАШЕНИЕ",
     coverHint: "Вам пришло приглашение",
+    openChrome: "Страница тёмная? Открыть в Chrome ›",
     greeting: "Дорогие родные,<br>друзья и коллеги!",
     lead: "Приглашаю вас стать<br>дорогими гостями<br>за праздничным дастарханом<br>в честь моего 60-летнего юбилея!",
     dateLong: "16 января 2027 года",
@@ -1017,6 +1024,14 @@ const TEXT = {
 
   // ---- Cover / open ----
   const cover = $("#cover");
+  // Samsung Internet в тёмной теме сам затемняет любой сайт, и сайт не может это отключить.
+  // Поэтому там показываем ссылку: то же приглашение открывается в Chrome одним нажатием.
+  if (/SamsungBrowser/i.test(navigator.userAgent) && /Android/i.test(navigator.userAgent)) {
+    const a = $("#openChrome");
+    a.href = "intent://" + location.host + location.pathname + location.search
+      + "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(location.href) + ";end";
+    a.hidden = false;
+  }
   const music = $("#music"), musicBtn = $("#musicBtn");
   if (CONFIG.music) {
     music.src = CONFIG.music; musicBtn.classList.add("show");
