@@ -8,6 +8,7 @@
 <meta property="og:title" content="Шақыру — 60 жас мерейтой">
 <meta property="og:description" content="Сіздерді 60 жас мерейтойыма арналған дастарқанымның қадірлі қонағы болуға шақырамын!">
 <meta name="theme-color" content="#f6ecd9">
+<meta name="color-scheme" content="light dark"><!-- телефон в тёмной теме не перекрашивает страницу: дизайн остаётся светлым -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,600;1,700&family=Prata&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -857,7 +858,7 @@ const TEXT = {
     errSend: "Жіберу кезінде қате шықты. Қайталап көріңіз.",
     thanks: name => "Рахмет, " + name + "!",
     thanksNo: "Келе алмайтыныңызға өкінеміз. Жылы лебізіңізге рахмет!",
-    thanksYes: n => "Жауабыңыз қабылданды. Сізді " + n + " адаммен тойда асыға күтеміз!",
+    thanksYes: many => "Жауабыңыз қабылданды. " + (many ? "Сіздерді" : "Сізді") + " тойда асыға күтеміз!",
     again: "Жауапты өзгерту",
     footer: "Сіздерді асыға күтеміз!",
     // персональная ссылка
@@ -906,8 +907,7 @@ const TEXT = {
     errSend: "Не удалось отправить. Попробуйте ещё раз.",
     thanks: name => "Спасибо, " + name + "!",
     thanksNo: "Жаль, что вы не сможете прийти. Спасибо за тёплые слова!",
-    thanksYes: n => n > 1 ? "Ваш ответ принят. Ждём вас на празднике! Гостей: " + n + "."
-                          : "Ваш ответ принят. С нетерпением ждём вас на празднике!",
+    thanksYes: many => "Ваш ответ принят. С нетерпением ждём Вас на празднике!",
     again: "Изменить ответ",
     footer: "С нетерпением ждём вас!",
     // персональная ссылка
@@ -1171,7 +1171,9 @@ const TEXT = {
 
   function renderThanks(d){
     $("#thanksTitle").textContent = t("thanks")(d.name);
-    $("#thanksText").textContent = d.attend === "Келе алмаймын" ? t("thanksNo") : t("thanksYes")(d.guests);
+    // «Сіздерді» — семье, паре или если придут вдвоём и больше; иначе «Сізді»
+    const many = (guest && (guest.g === "p" || guest.pair)) || Number(d.guests) > 1;
+    $("#thanksText").textContent = d.attend === "Келе алмаймын" ? t("thanksNo") : t("thanksYes")(many);
   }
   function showThanks(d){
     form.style.display = "none";
